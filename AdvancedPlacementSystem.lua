@@ -24,8 +24,6 @@ local function CollectBlend(player, Blender)
 	for i, value in pairs(BlenderData.Blending) do
 		
 		local Tool = ReplicatedStorage.Assets.ProductTools:FindFirstChild(value.Product)
-		for i, child in ReplicatedStorage.Assets.ProductTools:GetChildren() do
-		end
 		if not Tool then print("Could'nt find tool") return end
 		
 		if player.Character:FindFirstChild(Tool.Name) or player.Backpack:FindFirstChild(Tool.Name) then 
@@ -67,7 +65,6 @@ end
 local function BlendItem(player, Item, Blender)
 	local Data = DataService.Get(player)
 	if not Data then return end
-	
 	if not Item then return end
 	
 	if Data.InventoryBlendables[Item] then
@@ -151,6 +148,10 @@ local function hookPrompt(prompt)
 		local Blender = prompt.Parent.Parent
 		
 		--Placement
+		if prompt.Name == "CollectPrompt" then
+			CollectBlend(player, Blender)
+		end
+		
 		if prompt.Name == "PlacePrompt" then
 			print("Place")
 			
